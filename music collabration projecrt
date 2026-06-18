@@ -1,0 +1,223 @@
+                                                       Music collabration studio
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Collaboration Studio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#1e293b;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    margin:20px auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+.waveform{
+    height:120px;
+    background:#dbeafe;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:8px;
+}
+
+.chat-box{
+    height:150px;
+    border:1px solid #ccc;
+    overflow-y:auto;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+input[type="text"]{
+    width:75%;
+    padding:10px;
+}
+
+button{
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table,th,td{
+    border:1px solid #ccc;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+.slider{
+    width:100%;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎵 Music Collaboration Studio</h1>
+</header>
+
+<div class="container">
+
+    <!-- Upload Section -->
+    <div class="card">
+        <h2>Stem Upload Manager</h2>
+
+        <input type="file" id="audioFile" accept=".wav,.mp3,.aiff">
+
+        <p id="fileName"></p>
+    </div>
+
+    <!-- Waveform -->
+    <div class="card">
+        <h2>Waveform Preview</h2>
+
+        <div class="waveform">
+            Audio Waveform Display Area
+        </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="card">
+        <h2>Project Chat</h2>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <input type="text" id="message" placeholder="Type a message">
+
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Version History -->
+    <div class="card">
+        <h2>Version History</h2>
+
+        <ul>
+            <li>Version 1.0 - Initial Upload</li>
+            <li>Version 1.1 - Added Vocals</li>
+            <li>Version 2.0 - Final Mix</li>
+        </ul>
+    </div>
+
+    <!-- Royalty Split -->
+    <div class="card">
+        <h2>Royalty Split Contract</h2>
+
+        <table>
+            <tr>
+                <th>Contributor</th>
+                <th>Share %</th>
+            </tr>
+
+            <tr>
+                <td>Producer</td>
+                <td>40%</td>
+            </tr>
+
+            <tr>
+                <td>Vocalist</td>
+                <td>35%</td>
+            </tr>
+
+            <tr>
+                <td>Composer</td>
+                <td>25%</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Mixing Console -->
+    <div class="card">
+        <h2>Mixing Console</h2>
+
+        <label>Volume</label>
+        <input type="range" class="slider">
+
+        <label>Pan</label>
+        <input type="range" class="slider">
+
+        <label>Reverb</label>
+        <input type="range" class="slider">
+    </div>
+
+</div>
+
+<script>
+
+
+document.getElementById("audioFile").addEventListener("change", function(){
+    if(this.files.length > 0){
+        document.getElementById("fileName").innerHTML =
+        "Selected File: " + this.files[0].name;
+    }
+});
+
+
+function sendMessage(){
+
+    let message = document.getElementById("message").value;
+
+    if(message.trim() !== ""){
+
+        let chatBox = document.getElementById("chatBox");
+
+        let p = document.createElement("p");
+        p.innerHTML = "💬 " + message;
+
+        chatBox.appendChild(p);
+
+        document.getElementById("message").value = "";
+    }
+}
+
+</script>
+
+</body>
+</html>
